@@ -1,0 +1,395 @@
+/*
+ * EJE Performance Analysis – i18n.js v3.0
+ * Languages: DE (default) | EN | RO
+ *
+ * v3.0 changes:
+ *  - Hero: new headline/sub/cta/note text (DE)
+ *  - Level dropdown: 5 German riding levels (E/A/L/M/S)
+ *  - New keys: trust_badge_1/2/3, form_step_label, form_section_title
+ *  - New keys: form_upload_text, form_upload_hint, form_video_or, form_link_label, form_link_ph
+ *  - New keys: err_name, err_horse, err_level, err_problem, err_video
+ *  - New keys: testi_1_quote/role … testi_4_quote/role (aligned with new HTML)
+ *  - New keys: offer_trust_1/2/3, offer_1_tier/title/desc/cta … offer_3_*
+ *  - New keys: system_label, system_headline, ba_label, ba_headline
+ *  - New keys: testi_label, testi_headline
+ *  - cta_headline / cta_btn updated
+ *  - All string delimiters consistent (double quotes throughout)
+ */
+
+window.T = {
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     DEUTSCH  –  klar · direkt · sachlich
+  ═══════════════════════════════════════════════════════════════════════ */
+  de: {
+    nav_cta: "Analyse starten",
+
+    hero_badge:     "Videoanalyse für Springreiter",
+    hero_headline:  "Sieh, warum dein Ritt<br>so läuft, wie er läuft.",
+    hero_sub:       "Nicht nur Fehler erkennen – sondern verstehen, was dein Pferd wirklich von dir braucht.",
+    hero_cta:       "Analyse starten",
+    hero_note:      "Ergebnis in 24h &nbsp;&middot;&nbsp; Kein Abo &nbsp;&middot;&nbsp; Sofort umsetzbar",
+
+    trust_badge_1: "Objektive Analyse",
+    trust_badge_2: "Kein Trainer-Ersatz",
+    trust_badge_3: "Sofort umsetzbare Lösungen",
+
+    problem_label:    "Das Problem",
+    problem_headline: "Das Gefühl trügt oft.<br>Das Video nicht.",
+    problem_1_title:  "Kein klarer Fortschritt",
+    problem_1_text:   "Du trainierst hart, aber die Fehler im Parcours bleiben die gleichen. Du weißt nicht, ob du dich wirklich verbessert hast.",
+    problem_2_title:  "Unklare Ursachen",
+    problem_2_text:   "Fällt die Stange wegen der Distanz, dem Rhythmus oder deiner Handeinwirkung? Ohne klare Diagnose trainierst du am falschen Problem.",
+    problem_3_title:  "Widersprüchliches Feedback",
+    problem_3_text:   "Jeder Trainer sieht etwas anderes. Was fehlt, ist eine neutrale Perspektive – unabhängig von Tagesform oder persönlichem Stil.",
+
+    system_label:    "Wie es funktioniert",
+    system_headline: "Von der Vermutung<br>zur Gewissheit.",
+    step_1_title: "Videoanalyse",
+    step_1_text:  "Lade dein Video hoch. Wir analysieren 9 Leistungsdimensionen – von Rhythmus bis zur mentalen Stabilität.",
+    step_2_title: "Fortschritt messen",
+    step_2_text:  "Wir vergleichen deinen aktuellen Ritt mit früheren Aufnahmen. Entwicklung wird messbar.",
+    step_3_title: "Nächster Schritt",
+    step_3_text:  "Du erhältst 3 konkrete Übungen für die nächste Woche – gezielt auf deine Ursache zugeschnitten.",
+
+    ba_label:        "Entwicklung",
+    ba_headline:     "Echter Fortschritt.<br>Nicht nur ein Gefühl.",
+    ba_before_label: "Vorher",
+    ba_after_label:  "Nachher",
+    ba_before_title: "Unsicherheit vor dem Hindernis",
+    ba_before_text:  "Unregelm&auml;&szlig;iger Rhythmus, Pferd läuft in die Anlehnung. Ursache unklar.",
+    ba_after_title:  "Kontrolle und Klarheit",
+    ba_after_text:   "Rhythmusstabilität +2,4 Punkte. Distanzerkennung verbessert. Neuer Fokus: Zügelkontakt.",
+    ba_disclaimer:   "Illustrativer Fortschritt auf Basis realer Analysedaten.",
+
+    testi_label:    "Was Reiter sagen",
+    testi_headline: "Echte Stimmen.<br>Echter Fortschritt.",
+    testi_1_quote:  "&bdquo;Das System erkennt Dinge, die ich auf dem Video selbst nicht sehe. Es hat grundlegend verändert, wie ich mein Pferd und unsere Kommunikation verstehe.&ldquo;",
+    testi_1_role:   "Springreiterin",
+    testi_2_quote:  "&bdquo;Mein Fortschritt ist endlich sichtbar. Ich nutze die Analyse immer wieder, um zu prüfen, ob wir uns wirklich in die richtige Richtung entwickeln.&ldquo;",
+    testi_2_role:   "Amateurkandidatin, 1.05m",
+    testi_3_quote:  "&bdquo;Die Problembeschreibung ist unglaublich präzise. Und dazu bekommt man eine genaue, umsetzbare Lösung für den nächsten Ritt.&ldquo;",
+    testi_3_role:   "Junge Reiterin",
+    testi_4_quote:  "&bdquo;Meine Fehler werden klar erklärt, ohne dass ich mich schlecht fühle. Die Übungen kann ich direkt am nächsten Tag umsetzen.&ldquo;",
+    testi_4_role:   "Amateurkandidatin",
+
+    offer_label:    "Angebote",
+    offer_headline: "Wähle dein Level<br>der Analyse.",
+    offer_trust_1:  "Objektive Analyse",
+    offer_trust_2:  "Kein Abo",
+    offer_trust_3:  "Trainer bleibt zentral",
+    offer_featured_badge: "Empfohlen",
+    offer_1_tier:   "Entry",
+    offer_1_title:  "Einzelanalyse",
+    offer_1_desc:   "Tiefenanalyse eines einzelnen Rittes. Ursachenerkennung. Gezielter 1-Wochen-Aktionsplan.",
+    offer_1_cta:    "Analyse starten",
+    offer_2_tier:   "Core",
+    offer_2_title:  "Progress Analyse",
+    offer_2_desc:   "Direktvergleich zweier Ritte. Was hat sich verbessert? Ursachenverschiebung. Angepasstes Trainingsprotokoll.",
+    offer_2_cta:    "Analyse starten",
+    offer_3_tier:   "Premium",
+    offer_3_title:  "4 Wochen Entwicklung",
+    offer_3_desc:   "Wöchentliche Videoanalyse über einen Monat. Kontinuierliches Progress Tracking. Individueller 4-Wochen-Trainingsplan.",
+    offer_3_cta:    "Analyse starten",
+
+    trust_label:    "Einordnung",
+    trust_headline: "Ein Werkzeug.<br>Kein Ersatz.",
+    trust_1_title:  "Kein Trainer-Ersatz",
+    trust_1_text:   "Wir ersetzen deinen Trainer nicht. Wir geben euch beiden eine objektive, datenbasierte Grundlage.",
+    trust_2_title:  "Systemische Perspektive",
+    trust_2_text:   "Wir betrachten nie nur Reiter oder Pferd isoliert. Jede Ursache basiert auf der Dynamik zwischen beiden.",
+    trust_3_title:  "Ehrliches Feedback",
+    trust_3_text:   "Wenn die Videoqualität keine sichere Aussage erlaubt, steht das im Report. Keine falschen Gewissheiten.",
+
+    cta_headline: "Bereit zu verstehen, was wirklich passiert?",
+    cta_btn:      "Jetzt Analyse starten",
+
+    form_label:           "Analyse starten",
+    form_headline:        "Dein Video. Deine Analyse.",
+    form_lead:            "Füll das Formular aus. Wir melden uns innerhalb von 24 Stunden mit deinem Report.",
+    form_step_label:      "Schritt 1 von 1",
+    form_section_title:   "In 60 Sekunden zur Analyse",
+    form_name_label:      "Dein Name",
+    form_name_ph:         "Vorname Nachname",
+    form_horse_label:     "Name des Pferdes",
+    form_horse_ph:        "z.B. Casall's Dream",
+    form_level_label:     "Aktuelles Level",
+    form_level_ph:        "Bitte wählen",
+    form_level_1:         "Anfänger (E-Niveau)",
+    form_level_2:         "Fortgeschritten (A-Niveau)",
+    form_level_3:         "Erfahren (L-Niveau)",
+    form_level_4:         "Leistungsniveau (M-Niveau)",
+    form_level_5:         "Spitzensport (S-Niveau)",
+    form_problem_label:   "Dein Hauptproblem im Parcours",
+    form_problem_ph:      "Beschreibe konkret, was dich stört. Z.B.: Das Pferd wird vor dem Sprung eilig und flach.",
+    form_video_label:     "Video hochladen oder Link einfügen",
+    form_upload_text:     "Video hier hochladen oder klicken",
+    form_upload_hint:     "MP4, MOV, AVI &nbsp;&middot;&nbsp; Max. 200 MB",
+    form_video_or:        "oder",
+    form_link_label:      "YouTube- oder Vimeo-Link",
+    form_link_ph:         "https://youtube.com/...",
+    form_video_hint:      "Das Video kann nicht-gelistet sein. Kein öffentlicher Upload nötig.",
+    form_submit:          "Analyse starten",
+    form_privacy:         "Deine Daten werden ausschließlich für die Analyse verwendet. Kein Newsletter, kein Spam.",
+
+    err_name:    "Bitte gib deinen Namen ein.",
+    err_horse:   "Bitte gib den Namen deines Pferdes ein.",
+    err_level:   "Bitte wähle dein aktuelles Level aus.",
+    err_problem: "Bitte beschreibe dein Hauptproblem kurz.",
+    err_video:   "Bitte lade ein Video hoch oder füge einen Link ein.",
+
+    footer_tagline: "Empathische KI für den Reitsport",
+    page_title: "EJE Performance Analysis – Videoanalyse für Springreiter"
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ENGLISH  –  performance-oriented · confident · clear
+  ═══════════════════════════════════════════════════════════════════════ */
+  en: {
+    nav_cta: "Start your analysis",
+
+    hero_badge:     "Show Jumping Performance Analysis",
+    hero_headline:  "Stop guessing.<br>Start knowing.",
+    hero_sub:       "Objective video analysis for show jumpers. We don't just point out your mistakes – we identify the <strong>root cause</strong> and give you the exact exercises to fix it.",
+    hero_cta:       "Start your analysis",
+    hero_note:      "24-hour turnaround &nbsp;&middot;&nbsp; No subscription &nbsp;&middot;&nbsp; Immediately actionable",
+
+    trust_badge_1: "Objective Analysis",
+    trust_badge_2: "Not a Coach Replacement",
+    trust_badge_3: "Immediately Actionable",
+
+    problem_label:    "The Problem",
+    problem_headline: "Feelings lie.<br>Footage doesn't.",
+    problem_1_title:  "Stagnating Results",
+    problem_1_text:   "You put in the hours, but the rails keep falling. You can't tell if you're actually improving or just getting used to the struggle.",
+    problem_2_title:  "Misdiagnosed Errors",
+    problem_2_text:   "Was it a bad distance, a loss of rhythm, or your release? If you don't know the exact root cause, you're fixing the wrong thing.",
+    problem_3_title:  "Conflicting Advice",
+    problem_3_text:   "Ten trainers, ten different opinions. You need an objective baseline that cuts through the noise.",
+
+    system_label:    "The Engine",
+    system_headline: "Turn guesswork<br>into a game plan.",
+    step_1_title: "Video Analysis",
+    step_1_text:  "Upload your round. We break down 9 critical performance dimensions – from rhythm regulation to mental composure under pressure.",
+    step_2_title: "Progress Tracking",
+    step_2_text:  "We benchmark your current video against your past rounds. Real progress becomes measurable, giving you a clear trajectory.",
+    step_3_title: "Actionable Next Steps",
+    step_3_text:  "You get a targeted training plan with 3 specific exercises per week, built to fix your exact root cause. No theory.",
+
+    ba_label:        "Progress",
+    ba_headline:     "Real progress.<br>Not just a feeling.",
+    ba_before_label: "Before",
+    ba_after_label:  "After",
+    ba_before_title: "Uncertainty before the fence",
+    ba_before_text:  "Irregular rhythm, horse rushing the approach. Root cause unclear.",
+    ba_after_title:  "Control and clarity",
+    ba_after_text:   "Rhythm stability +2.4 points. Distance recognition improved. New focus: rein contact.",
+    ba_disclaimer:   "Illustrative progress based on real analysis data.",
+
+    testi_label:    "What Riders Are Saying",
+    testi_headline: "Real voices.<br>Real progress.",
+    testi_1_quote:  "\"The system catches details I completely miss on video. It fundamentally changed how I understand my horse and our communication.\"",
+    testi_1_role:   "Show Jumper",
+    testi_2_quote:  "\"My progress is finally visible. I use the analysis constantly to verify we're actually moving in the right direction.\"",
+    testi_2_role:   "Amateur Competitor, 1.05m",
+    testi_3_quote:  "\"The breakdown of the problem is incredibly precise. Plus, you get an exact, actionable solution for your next ride.\"",
+    testi_3_role:   "Young Rider",
+    testi_4_quote:  "\"My mistakes are explained clearly without making me feel defeated. The exercises are easy to implement the very next day.\"",
+    testi_4_role:   "Amateur Rider",
+
+    offer_label:    "Select Your Plan",
+    offer_headline: "Choose your level<br>of insight.",
+    offer_trust_1:  "Objective Analysis",
+    offer_trust_2:  "No Subscription",
+    offer_trust_3:  "Coach Stays Central",
+    offer_featured_badge: "Recommended",
+    offer_1_tier:   "Entry",
+    offer_1_title:  "Baseline Analysis",
+    offer_1_desc:   "Deep dive into a single round. Root cause identification. Targeted 1-week action plan.",
+    offer_1_cta:    "Start your analysis",
+    offer_2_tier:   "Core",
+    offer_2_title:  "Progress Tracking",
+    offer_2_desc:   "Head-to-head comparison of two rounds. What improved? Root cause shift detection. Adjusted training protocol.",
+    offer_2_cta:    "Start your analysis",
+    offer_3_tier:   "Premium",
+    offer_3_title:  "4-Week Evolution",
+    offer_3_desc:   "Weekly video analysis for a full month. Continuous progress tracking. Custom 4-week training cycle.",
+    offer_3_cta:    "Start your analysis",
+
+    trust_label:    "The Baseline",
+    trust_headline: "A tool.<br>Not a replacement.",
+    trust_1_title:  "Not a Coach Replacement",
+    trust_1_text:   "We don't replace your trainer. We provide both of you with an objective, data-driven baseline to work from.",
+    trust_2_title:  "Systemic Support",
+    trust_2_text:   "We never look at the rider or the horse in isolation. Every root cause is based on the dynamic between the two.",
+    trust_3_title:  "Honest Feedback",
+    trust_3_text:   "If the camera angle is bad, we say so. We don't guess. We only report what we can definitively see.",
+
+    cta_headline: "Ready to understand what's really happening?",
+    cta_btn:      "Start your analysis now",
+
+    form_label:           "Start your analysis",
+    form_headline:        "Your video. Your analysis.",
+    form_lead:            "Fill out the details below. You'll have your report within 24 hours.",
+    form_step_label:      "Step 1 of 1",
+    form_section_title:   "60 seconds to your analysis",
+    form_name_label:      "Your Name",
+    form_name_ph:         "First Last",
+    form_horse_label:     "Horse's Name",
+    form_horse_ph:        "e.g. Casall's Dream",
+    form_level_label:     "Current Level",
+    form_level_ph:        "Please select",
+    form_level_1:         "Beginner (Entry level)",
+    form_level_2:         "Intermediate (1.00–1.10m)",
+    form_level_3:         "Experienced (1.10–1.20m)",
+    form_level_4:         "Performance (1.25–1.35m)",
+    form_level_5:         "Elite (1.40m+)",
+    form_problem_label:   "Your Main Struggle",
+    form_problem_ph:      "Describe what's going wrong. E.g.: Horse rushes the last strides and gets flat.",
+    form_video_label:     "Upload video or paste a link",
+    form_upload_text:     "Upload video here or click",
+    form_upload_hint:     "MP4, MOV, AVI &nbsp;&middot;&nbsp; Max. 200 MB",
+    form_video_or:        "or",
+    form_link_label:      "YouTube or Vimeo link",
+    form_link_ph:         "https://youtube.com/...",
+    form_video_hint:      "The video can be unlisted. No public upload required.",
+    form_submit:          "Start your analysis",
+    form_privacy:         "Your data is strictly used for this analysis. No sharing, no spam.",
+
+    err_name:    "Please enter your name.",
+    err_horse:   "Please enter your horse's name.",
+    err_level:   "Please select your current level.",
+    err_problem: "Please briefly describe your main problem.",
+    err_video:   "Please upload a video or paste a link.",
+
+    footer_tagline: "Empathic AI for equestrian sport",
+    page_title: "EJE Performance Analysis – Show Jumping Video Analysis"
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ROMÂNĂ  –  emoțional · de încredere · apropiat
+  ═══════════════════════════════════════════════════════════════════════ */
+  ro: {
+    nav_cta: "Începe analiza",
+
+    hero_badge:     "Analiză video pentru sărituri peste obstacole",
+    hero_headline:  "Înțelege-ți calul.<br>Vezi progresul real.",
+    hero_sub:       "O analiză obiectivă a parcursului tău. Nu îți spunem doar unde ai greșit – te ajutăm să înțelegi <strong>de ce</strong> s-a întâmplat și ce poți face diferit data viitoare.",
+    hero_cta:       "Începe analiza",
+    hero_note:      "Răspuns în 24 de ore &nbsp;&middot;&nbsp; Fără abonament &nbsp;&middot;&nbsp; Aplicabil imediat",
+
+    trust_badge_1: "Analiză obiectivă",
+    trust_badge_2: "Nu înlocuiește antrenorul",
+    trust_badge_3: "Soluții aplicabile imediat",
+
+    problem_label:    "Problema",
+    problem_headline: "Ceea ce simți te poate înșela.<br>Imaginea, nu.",
+    problem_1_title:  "Senzația că bați pasul pe loc",
+    problem_1_text:   "Muncești mult, dar greșelile se repetă. Uneori nu mai știi dacă ai evoluat sau pur și simplu te-ai obișnuit cu dificultățile.",
+    problem_2_title:  "Confuzie în fața obstacolului",
+    problem_2_text:   "A căzut bara din cauza distanței, a ritmului sau a mâinii tale? Fără să știi exact de ce, e greu să repari cu adevărat problema.",
+    problem_3_title:  "Prea multe păreri",
+    problem_3_text:   "Fiecare antrenor vede lucrurile diferit. Ai nevoie de o privire neutră, liniștită, care să îți arate exact unde ești, fără să te judece.",
+
+    system_label:    "Cum funcționează",
+    system_headline: "De la nesiguranță<br>la claritate.",
+    step_1_title: "Analiză Video",
+    step_1_text:  "Încarcă un video. Ne uităm cu atenție la 9 aspecte esențiale – de la ritm și echilibru, până la liniștea ta mentală.",
+    step_2_title: "Măsurăm progresul",
+    step_2_text:  "Comparăm parcursul de azi cu cel de luna trecută. Astfel, vezi negreșit că munca ta dă roade, chiar și atunci când tu nu simți asta.",
+    step_3_title: "Următorul pas",
+    step_3_text:  "Primești 3 exerciții clare și eficiente pentru săptămâna viitoare, menite să te ajute pe tine și pe calul tău.",
+
+    ba_label:        "Evoluție",
+    ba_headline:     "Progres real.<br>Nu doar o senzație.",
+    ba_before_label: "Înainte",
+    ba_after_label:  "După",
+    ba_before_title: "Nesiguranță înainte de obstacol",
+    ba_before_text:  "Ritm neregulat, calul se grăbește în abordare. Cauza neclară.",
+    ba_after_title:  "Control și claritate",
+    ba_after_text:   "Stabilitate ritm +2,4 puncte. Recunoașterea distanței îmbunătățită. Nou focus: contactul cu mâinile.",
+    ba_disclaimer:   "Progres ilustrativ bazat pe date reale de analiză.",
+
+    testi_label:    "Ce spun călăreții",
+    testi_headline: "Voci reale.<br>Progres real.",
+    testi_1_quote:  "&bdquo;Sistemul observă detalii pe care eu nu le văd pe video. M-a ajutat enorm să îmi înțeleg calul și felul în care comunicăm.&ldquo;",
+    testi_1_role:   "Călăreață",
+    testi_2_quote:  "&bdquo;În sfârșit, progresul meu este vizibil. Folosesc analiza mereu pentru a mă asigura că suntem pe drumul cel bun.&ldquo;",
+    testi_2_role:   "Concurentă amatori",
+    testi_3_quote:  "&bdquo;Problema este explicată cu o claritate absolută. Și cel mai important: primești imediat o soluție concretă pentru următorul antrenament.&ldquo;",
+    testi_3_role:   "Tânără călăreață",
+    testi_4_quote:  "&bdquo;Greșelile mele sunt explicate pe înțelesul meu, fără să mă simt judecată. Exercițiile pot fi puse în practică chiar de a doua zi.&ldquo;",
+    testi_4_role:   "Călăreață amatori",
+
+    offer_label:    "Pachete",
+    offer_headline: "Alege cum vrei<br>să te ajutăm.",
+    offer_trust_1:  "Analiză obiectivă",
+    offer_trust_2:  "Fără abonament",
+    offer_trust_3:  "Antrenorul rămâne central",
+    offer_featured_badge: "Recomandat",
+    offer_1_tier:   "Start",
+    offer_1_title:  "Analiză Inițială",
+    offer_1_desc:   "O privire atentă asupra unui singur parcurs. Găsim sursa problemei și îți oferim un plan concret pentru săptămâna viitoare.",
+    offer_1_cta:    "Începe analiza",
+    offer_2_tier:   "Esențial",
+    offer_2_title:  "Analiza Progresului",
+    offer_2_desc:   "Comparăm două parcursuri. Vedem exact unde ați crescut, unde persistă dificultățile și adaptăm exercițiile în consecință.",
+    offer_2_cta:    "Rezervă acum",
+    offer_3_tier:   "Complet",
+    offer_3_title:  "Evoluție pe 4 Săptămâni",
+    offer_3_desc:   "Fim alături de voi o lună întreagă. Analizăm un video pe săptămână și construim un plan de antrenament complet, pas cu pas.",
+    offer_3_cta:    "Contactează-ne",
+
+    trust_label:    "Promisiunea noastră",
+    trust_headline: "Un sprijin,<br>nu un înlocuitor.",
+    trust_1_title:  "Respectăm antrenorul tău",
+    trust_1_text:   "Nu vrem să îi luăm locul. Vrem să vă oferim amândurora o perspectivă clară, care să vă ușureze munca.",
+    trust_2_title:  "Sunteți o echipă",
+    trust_2_text:   "Nu analizăm doar calul sau doar călărețul. Înțelegem că sunteți un întreg și căutăm soluții care să vă aducă armonie.",
+    trust_3_title:  "Suntem sinceri",
+    trust_3_text:   "Dacă un video nu se vede bine, îți vom spune. Nu inventăm probleme acolo unde nu suntem siguri.",
+
+    cta_headline: "Ești gata să înțelegi ce se întâmplă cu adevărat?",
+    cta_btn:      "Începe analiza acum",
+
+    form_label:           "Începe analiza",
+    form_headline:        "Videoul tău. Analiza ta.",
+    form_lead:            "Completează datele de mai jos. Îți vom trimite raportul în cel mult 24 de ore.",
+    form_step_label:      "Pasul 1 din 1",
+    form_section_title:   "60 de secunde până la analiza ta",
+    form_name_label:      "Numele tău",
+    form_name_ph:         "Prenume Nume",
+    form_horse_label:     "Numele calului",
+    form_horse_ph:        "ex. Casall's Dream",
+    form_level_label:     "Nivelul actual",
+    form_level_ph:        "Alege nivelul",
+    form_level_1:         "Începător",
+    form_level_2:         "Avansat (1.00–1.10m)",
+    form_level_3:         "Experimentat (1.10–1.20m)",
+    form_level_4:         "Performanță (1.25–1.35m)",
+    form_level_5:         "Elită (1.40m+)",
+    form_problem_label:   "Ce te îngrijorează cel mai mult?",
+    form_problem_ph:      "Descrie cu sinceritate ce simți că nu merge. Ex.: Calul se grăbește înainte de săritură.",
+    form_video_label:     "Încarcă video sau inserează un link",
+    form_upload_text:     "Încarcă video aici sau apasă",
+    form_upload_hint:     "MP4, MOV, AVI &nbsp;&middot;&nbsp; Max. 200 MB",
+    form_video_or:        "sau",
+    form_link_label:      "Link YouTube sau Vimeo",
+    form_link_ph:         "https://youtube.com/...",
+    form_video_hint:      "Videoul poate fi ne-listat. Nu este nevoie de publicare.",
+    form_submit:          "Solicită analiza",
+    form_privacy:         "Datele tale sunt în siguranță. Le folosim doar pentru a te ajuta, fără spam.",
+
+    err_name:    "Te rugăm să îți introduci numele.",
+    err_horse:   "Te rugăm să introduci numele calului.",
+    err_level:   "Te rugăm să alegi nivelul tău actual.",
+    err_problem: "Te rugăm să descrii pe scurt problema ta principală.",
+    err_video:   "Te rugăm să încarci un video sau să inserezi un link.",
+
+    footer_tagline: "IA empatică pentru sportul ecvestru",
+    page_title: "EJE Performance Analysis – Analiză Video pentru Călăreți"
+  }
+
+};
+
+/* T object is used by the render engine in index.html */

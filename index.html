@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">EJE Performance Analysis – Videoanalyse für Springreiter</title>
+  <meta name="description" data-i18n="meta_desc" content="Objektive KI-gestützte Videoanalyse für Springreiter. Fortschritt sichtbar machen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="#" class="nav-logo">EJE Analysis</a>
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+          <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+          <button class="lang-btn" onclick="setLang('ro')" id="btn-ro">RO</button>
+        </div>
+        <a href="#form" class="btn btn-nav" data-i18n="nav_cta">Analyse starten</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO – CINEMATIC
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" style="background-image: url('images/hero_new.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-badge" data-i18n="hero_badge">Videoanalyse für Springreiter</span>
+      <h1 class="hero-headline" data-i18n-html="hero_headline">Sieh, warum dein Ritt<br>so läuft, wie er läuft.</h1>
+      <p class="hero-sub" data-i18n-html="hero_sub">Nicht nur Fehler erkennen – sondern verstehen, was dein Pferd wirklich von dir braucht.</p>
+      <div class="hero-cta-group">
+        <a href="#form" class="btn btn-primary btn-lg" data-i18n="hero_cta">Analyse starten</a>
+      </div>
+      <p class="hero-note" data-i18n-html="hero_note">Ergebnis in 24h &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Sofort umsetzbar</p>
+      <!-- Trust indicators under CTA -->
+      <div class="hero-trust">
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_1">Objektive Analyse</span>
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_2">Kein Trainer-Ersatz</span>
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_3">Sofort umsetzbare Lösungen</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROBLEM
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="problem">
+    <div class="container">
+      <div class="section-label" data-i18n="problem_label">Das Problem</div>
+      <h2 class="section-headline" data-i18n-html="problem_headline">Das Gefühl trügt oft.<br>Das Video nicht.</h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <span class="problem-num">01</span>
+          <h3 data-i18n="problem_1_title">Kein klarer Fortschritt</h3>
+          <p data-i18n="problem_1_text">Du trainierst hart, aber die Fehler im Parcours bleiben die gleichen.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <span class="problem-num">02</span>
+          <h3 data-i18n="problem_2_title">Unklare Ursachen</h3>
+          <p data-i18n="problem_2_text">Fällt die Stange wegen der Distanz, dem Rhythmus oder der Handeinwirkung?</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="problem-num">03</span>
+          <h3 data-i18n="problem_3_title">Widersprüchliches Feedback</h3>
+          <p data-i18n="problem_3_text">Jeder Trainer sieht etwas anderes. Was fehlt, ist eine neutrale Perspektive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SYSTEM / SOLUTION
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="system">
+    <div class="container">
+      <div class="section-label" data-i18n="system_label">Wie es funktioniert</div>
+      <h2 class="section-headline" data-i18n-html="system_headline">Von der Vermutung<br>zur Gewissheit.</h2>
+      <div class="system-grid">
+        <div class="system-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3 data-i18n="step_1_title">Videoanalyse</h3>
+            <p data-i18n="step_1_text">Lade dein Video hoch. Wir analysieren 9 Leistungsdimensionen – von Rhythmus bis zur mentalen Stabilität.</p>
+          </div>
+        </div>
+        <div class="system-connector" aria-hidden="true"></div>
+        <div class="system-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3 data-i18n="step_2_title">Fortschritt messen</h3>
+            <p data-i18n="step_2_text">Wir vergleichen deinen aktuellen Ritt mit früheren Aufnahmen. Entwicklung wird messbar.</p>
+          </div>
+        </div>
+        <div class="system-connector" aria-hidden="true"></div>
+        <div class="system-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3 data-i18n="step_3_title">Nächster Schritt</h3>
+            <p data-i18n="step_3_text">Du erhältst 3 konkrete Übungen für die nächste Woche – gezielt auf deine Ursache zugeschnitten.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BEFORE / AFTER
+  ═══════════════════════════════════════════ -->
+  <section class="section section-off" id="progress">
+    <div class="container">
+      <div class="section-label" data-i18n="ba_label">Entwicklung</div>
+      <h2 class="section-headline" data-i18n-html="ba_headline">Echter Fortschritt.<br>Nicht nur ein Gefühl.</h2>
+      <div class="before-after">
+        <div class="before-after-panel ba-before">
+          <div class="ba-label-tag ba-tag-before" data-i18n-html="ba_before_label">Vorher</div>
+          <div class="ba-image-wrap">
+            <img src="images/jumping_action2.jpg" alt="Vorher – Unsicherheit" loading="lazy" />
+            <div class="ba-overlay ba-overlay-before"></div>
+          </div>
+          <div class="ba-caption">
+            <p class="ba-caption-title" data-i18n-html="ba_before_title">Unsicherheit vor dem Hindernis</p>
+            <p class="ba-caption-text" data-i18n-html="ba_before_text">Unregelmäßiger Rhythmus, Pferd läuft in die Anlehnung. Ursache unklar.</p>
+          </div>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">→</div>
+        <div class="before-after-panel ba-after">
+          <div class="ba-label-tag ba-tag-after" data-i18n-html="ba_after_label">Nachher</div>
+          <div class="ba-image-wrap">
+            <img src="images/jumping_action.jpg" alt="Nachher – Fortschritt" loading="lazy" />
+            <div class="ba-overlay ba-overlay-after"></div>
+          </div>
+          <div class="ba-caption">
+            <p class="ba-caption-title" data-i18n-html="ba_after_title">Kontrolle und Klarheit</p>
+            <p class="ba-caption-text" data-i18n-html="ba_after_text">Rhythmusstabilität +2,4 Punkte. Distanzerkennung verbessert. Neuer Fokus: Zügelkontakt.</p>
+          </div>
+        </div>
+      </div>
+      <p class="ba-disclaimer" data-i18n="ba_disclaimer">Illustrativer Fortschritt auf Basis realer Analysedaten.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="testimonials">
+    <div class="container">
+      <div class="section-label" data-i18n="testi_label">Was Reiter sagen</div>
+      <h2 class="section-headline" data-i18n-html="testi_headline">Echte Stimmen.<br>Echter Fortschritt.</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-avatar">T</div>
+          <blockquote data-i18n="testi_1_quote">&bdquo;Das System erkennt Dinge, die ich auf dem Video selbst nicht sehe. Es hat grundlegend verändert, wie ich mein Pferd und unsere Kommunikation verstehe.&ldquo;</blockquote>
+          <div class="testi-author">
+            <strong>Tokessa</strong>
+            <span data-i18n="testi_1_role">Springreiterin</span>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-avatar">Z</div>
+          <blockquote data-i18n="testi_2_quote">&bdquo;Mein Fortschritt ist endlich sichtbar. Ich nutze die Analyse immer wieder, um zu prüfen, ob wir uns wirklich in die richtige Richtung entwickeln.&ldquo;</blockquote>
+          <div class="testi-author">
+            <strong>Zoe</strong>
+            <span data-i18n="testi_2_role">Amateurkandidatin, 1.05m</span>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-avatar">L</div>
+          <blockquote data-i18n="testi_3_quote">&bdquo;Die Problembeschreibung ist unglaublich präzise. Und dazu bekommt man eine genaue, umsetzbare Lösung für den nächsten Ritt.&ldquo;</blockquote>
+          <div class="testi-author">
+            <strong>Leni</strong>
+            <span data-i18n="testi_3_role">Junge Reiterin</span>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-avatar">S</div>
+          <blockquote data-i18n="testi_4_quote">&bdquo;Meine Fehler werden klar erklärt, ohne dass ich mich schlecht fühle. Die Übungen kann ich direkt am nächsten Tag umsetzen.&ldquo;</blockquote>
+          <div class="testi-author">
+            <strong>Stella</strong>
+            <span data-i18n="testi_4_role">Amateurkandidatin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       OFFER / PRICING
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="section-label" data-i18n="offer_label">Angebote</div>
+      <h2 class="section-headline" data-i18n-html="offer_headline">Wähle dein Level<br>der Analyse.</h2>
+      <div class="offer-trust-row">
+        <span data-i18n="offer_trust_1">Objektive Analyse</span>
+        <span data-i18n="offer_trust_2">Kein Abo</span>
+        <span data-i18n="offer_trust_3">Trainer bleibt zentral</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier" data-i18n="offer_1_tier">Entry</div>
+          <h3 data-i18n="offer_1_title">Einzelanalyse</h3>
+          <div class="pricing-price">49<span>€</span></div>
+          <p data-i18n="offer_1_desc">Tiefenanalyse eines einzelnen Rittes. Ursachenerkennung. Gezielter 1-Wochen-Aktionsplan.</p>
+          <a href="#form" class="btn btn-outline btn-full" data-i18n="offer_1_cta">Analyse starten</a>
+        </div>
+        <div class="pricing-card pricing-featured">
+          <div class="pricing-badge" data-i18n="offer_featured_badge">Empfohlen</div>
+          <div class="pricing-tier" data-i18n="offer_2_tier">Core</div>
+          <h3 data-i18n="offer_2_title">Progress Analyse</h3>
+          <div class="pricing-price">149<span>€</span></div>
+          <p data-i18n="offer_2_desc">Direktvergleich zweier Ritte. Was hat sich verbessert? Ursachenverschiebung. Angepasstes Trainingsprotokoll.</p>
+          <a href="#form" class="btn btn-primary btn-full" data-i18n="offer_2_cta">Analyse starten</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier" data-i18n="offer_3_tier">Premium</div>
+          <h3 data-i18n="offer_3_title">4 Wochen Entwicklung</h3>
+          <div class="pricing-price">399<span>€</span></div>
+          <p data-i18n="offer_3_desc">Wöchentliche Videoanalyse über einen Monat. Kontinuierliches Progress Tracking. Individueller 4-Wochen-Trainingsplan.</p>
+          <a href="#form" class="btn btn-outline btn-full" data-i18n="offer_3_cta">Analyse starten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRUST
+  ═══════════════════════════════════════════ -->
+  <section class="section section-off" id="trust">
+    <div class="container trust-layout">
+      <div class="trust-intro">
+        <div class="section-label" data-i18n="trust_label">Unsere Grundlage</div>
+        <h2 class="section-headline" data-i18n-html="trust_headline">Ein Werkzeug.<br>Kein Ersatz.</h2>
+      </div>
+      <div class="trust-items">
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_1_title">Kein Trainer-Ersatz</strong>
+            <p data-i18n="trust_1_text">Wir ersetzen deinen Trainer nicht. Wir geben euch beiden eine objektive, datenbasierte Grundlage.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_2_title">Systemische Perspektive</strong>
+            <p data-i18n="trust_2_text">Wir betrachten nie nur Reiter oder Pferd isoliert. Jede Ursache basiert auf der Dynamik zwischen beiden.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_3_title">Ehrliches Feedback</strong>
+            <p data-i18n="trust_3_text">Wenn die Videoqualität keine sichere Aussage erlaubt, steht das im Report. Keine falschen Gewissheiten.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FINAL CTA – CINEMATIC
+  ═══════════════════════════════════════════ -->
+  <section class="cta-final" id="cta-final">
+    <div class="cta-final-bg" style="background-image: url('images/hero2.webp');"></div>
+    <div class="cta-final-overlay"></div>
+    <div class="container cta-final-content">
+      <h2 data-i18n="cta_headline">Bereit zu verstehen, was wirklich passiert?</h2>
+      <a href="#form" class="btn btn-white btn-lg" data-i18n="cta_btn">Jetzt Analyse starten</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FORM
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="form">
+    <div class="container form-layout">
+      <div class="form-intro">
+        <div class="section-label" data-i18n="form_label">Analyse starten</div>
+        <h2 class="section-headline" data-i18n="form_headline">Dein Video. Deine Analyse.</h2>
+        <p data-i18n="form_lead">Füll das Formular aus. Wir melden uns innerhalb von 24 Stunden mit deinem Report.</p>
+      </div>
+      <form class="analysis-form" id="analysisForm" novalidate>
+
+        <div class="form-progress-label" data-i18n="form_step_label">Schritt 1 von 1</div>
+        <div class="form-section-title" data-i18n="form_section_title">In 60 Sekunden zur Analyse</div>
+
+        <!-- Name + Horse grouped -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rider_name" data-i18n="form_name_label">Dein Name</label>
+            <input type="text" id="rider_name" name="rider_name" data-i18n-ph="form_name_ph" placeholder="Vorname Nachname" required />
+            <span class="field-error" id="err_name" data-i18n="err_name">Bitte gib deinen Namen ein.</span>
+          </div>
+          <div class="form-group">
+            <label for="horse_name" data-i18n="form_horse_label">Name des Pferdes</label>
+            <input type="text" id="horse_name" name="horse_name" data-i18n-ph="form_horse_ph" placeholder="z.B. Casall's Dream" required />
+            <span class="field-error" id="err_horse" data-i18n="err_horse">Bitte gib den Namen deines Pferdes ein.</span>
+          </div>
+        </div>
+
+        <!-- Level -->
+        <div class="form-group">
+          <label for="level" data-i18n="form_level_label">Aktuelles Level</label>
+          <select id="level" name="level" required>
+            <option value="" data-i18n="form_level_ph">Bitte wählen</option>
+            <option value="e" data-i18n="form_level_1">Anfänger (E-Niveau)</option>
+            <option value="a" data-i18n="form_level_2">Fortgeschritten (A-Niveau)</option>
+            <option value="l" data-i18n="form_level_3">Erfahren (L-Niveau)</option>
+            <option value="m" data-i18n="form_level_4">Leistungsniveau (M-Niveau)</option>
+            <option value="s" data-i18n="form_level_5">Spitzensport (S-Niveau)</option>
+          </select>
+          <span class="field-error" id="err_level" data-i18n="err_level">Bitte wähle dein aktuelles Level aus.</span>
+        </div>
+
+        <!-- Problem -->
+        <div class="form-group">
+          <label for="main_problem" data-i18n="form_problem_label">Dein Hauptproblem im Parcours</label>
+          <textarea id="main_problem" name="main_problem" rows="4" data-i18n-ph="form_problem_ph" placeholder="Beschreibe konkret, was dich stört." required></textarea>
+          <span class="field-error" id="err_problem" data-i18n="err_problem">Bitte beschreibe dein Hauptproblem kurz.</span>
+        </div>
+
+        <!-- Video Upload OR Link -->
+        <div class="form-group">
+          <label data-i18n="form_video_label">Video hochladen oder Link einfügen</label>
+          <div class="video-input-card">
+
+            <!-- Option A: File Upload -->
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="video_file" name="video_file" accept=".mp4,.mov,.avi" class="upload-file-input" />
+              <label for="video_file" class="upload-zone-label">
+                <div class="upload-zone-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                  </svg>
+                </div>
+                <span class="upload-main-text" data-i18n="form_upload_text">Video hier hochladen oder klicken</span>
+                <span class="upload-sub-text" data-i18n-html="form_upload_hint">MP4, MOV, AVI &nbsp;&middot;&nbsp; Max. 200 MB</span>
+                <span class="upload-filename" id="uploadFilename"></span>
+              </label>
+            </div>
+
+            <!-- Divider -->
+            <div class="video-divider">
+              <span data-i18n="form_video_or">oder</span>
+            </div>
+
+            <!-- Option B: Link -->
+            <div class="form-group form-group-inline">
+              <label for="video_url" data-i18n="form_link_label">YouTube- oder Vimeo-Link</label>
+              <input type="url" id="video_url" name="video_url" data-i18n-ph="form_link_ph" placeholder="https://youtube.com/..." />
+              <span class="form-hint" data-i18n="form_video_hint">Das Video kann nicht-gelistet sein. Kein öffentlicher Upload nötig.</span>
+            </div>
+
+          </div>
+          <span class="field-error" id="err_video" data-i18n="err_video">Bitte lade ein Video hoch oder füge einen Link ein.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="form_submit">Analyse starten</button>
+        <p class="form-privacy" data-i18n="form_privacy">Deine Daten werden ausschließlich für die Analyse verwendet. Kein Newsletter, kein Spam.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">EJE Analysis</span>
+      <span class="footer-tagline" data-i18n="footer_tagline">Empathische KI für den Reitsport</span>
+      <a href="https://aivisoul.com" class="footer-link" target="_blank" rel="noopener">Aivisoul</a>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    /* ── i18n render engine ── */
+    function render(lang) {
+      const L = T[lang] || T.de;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (L[key] !== undefined) el.textContent = L[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (L[key] !== undefined) el.innerHTML = L[key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (L[key] !== undefined) el.placeholder = L[key];
+      });
+      document.title = L.page_title || document.title;
+
+      /* lang buttons */
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      localStorage.setItem('eje_lang', lang);
+    }
+
+    function setLang(lang) { render(lang); }
+
+    /* ── sticky nav shadow ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('nav-scrolled', window.scrollY > 40);
+    });
+
+    /* ── upload drag & drop ── */
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput  = document.getElementById('video_file');
+    const filename   = document.getElementById('uploadFilename');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        filename.textContent = fileInput.files[0].name;
+        uploadZone.classList.add('has-file');
+        document.getElementById('err_video').style.display = 'none';
+      }
+    });
+
+    ['dragover','dragenter'].forEach(evt => {
+      uploadZone.addEventListener(evt, e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+    });
+    ['dragleave','drop'].forEach(evt => {
+      uploadZone.addEventListener(evt, e => { e.preventDefault(); uploadZone.classList.remove('drag-over'); });
+    });
+    uploadZone.addEventListener('drop', e => {
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        filename.textContent = files[0].name;
+        uploadZone.classList.add('has-file');
+        document.getElementById('err_video').style.display = 'none';
+      }
+    });
+
+    /* ── form validation ── */
+    document.getElementById('analysisForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const fields = [
+        { id: 'rider_name',   errId: 'err_name',    check: v => v.trim().length > 0 },
+        { id: 'horse_name',   errId: 'err_horse',   check: v => v.trim().length > 0 },
+        { id: 'level',        errId: 'err_level',   check: v => v !== '' },
+        { id: 'main_problem', errId: 'err_problem', check: v => v.trim().length > 10 },
+      ];
+
+      fields.forEach(f => {
+        const el  = document.getElementById(f.id);
+        const err = document.getElementById(f.errId);
+        if (!f.check(el.value)) {
+          err.style.display = 'block';
+          el.classList.add('input-error');
+          valid = false;
+        } else {
+          err.style.display = 'none';
+          el.classList.remove('input-error');
+        }
+      });
+
+      /* video: at least file OR url */
+      const hasFile = fileInput.files && fileInput.files.length > 0;
+      const hasUrl  = document.getElementById('video_url').value.trim().length > 0;
+      const errVid  = document.getElementById('err_video');
+      if (!hasFile && !hasUrl) {
+        errVid.style.display = 'block';
+        valid = false;
+      } else {
+        errVid.style.display = 'none';
+      }
+
+      if (valid) {
+        /* replace with actual form submission endpoint */
+        alert('Analyse-Anfrage erfolgreich gesendet! Wir melden uns innerhalb von 24 Stunden.');
+      }
+    });
+
+    /* ── live validation on input ── */
+    ['rider_name','horse_name','level','main_problem','video_url'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        el.classList.remove('input-error');
+        const errMap = { rider_name:'err_name', horse_name:'err_horse', level:'err_level', main_problem:'err_problem', video_url:'err_video' };
+        const err = document.getElementById(errMap[id]);
+        if (err) err.style.display = 'none';
+      });
+    });
+
+    /* ── init ── */
+    render(localStorage.getItem('eje_lang') || 'de');
+  </script>
+</body>
+</html>
