@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<!-- build: 2026-07-09T09:10:00Z -->
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">EJE Performance Analysis – Videoanalyse für Springreiter</title>
+  <meta name="description" data-i18n="meta_desc" content="Objektive KI-gestützte Videoanalyse für Springreiter. Fortschritt sichtbar machen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner container">
+      <a href="#" class="nav-logo">EJE Analysis</a>
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+          <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+          <button class="lang-btn" onclick="setLang('ro')" id="btn-ro">RO</button>
+        </div>
+        <a href="#offer" class="btn btn-nav" data-i18n="nav_cta">Pakete ansehen</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO – CINEMATIC
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" style="background-image: url('hero_new.jpg');"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-badge" data-i18n="hero_badge">Videoanalyse für Springreiter</span>
+      <h1 class="hero-headline" data-i18n-html="hero_headline">Sieh, warum dein Ritt<br>so läuft, wie er läuft.</h1>
+      <p class="hero-sub" data-i18n-html="hero_sub">Nicht nur Fehler erkennen – sondern verstehen, was dein Pferd wirklich von dir braucht.</p>
+      <div class="hero-cta-group">
+        <a href="#offer" class="btn btn-primary btn-lg" data-i18n="hero_cta">Pakete ansehen</a>
+      </div>
+      <p class="hero-note" data-i18n-html="hero_note">Ergebnis in 24h &nbsp;·&nbsp; Kein Abo &nbsp;·&nbsp; Sofort umsetzbar</p>
+      <!-- Trust indicators under CTA -->
+      <div class="hero-trust">
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_1">Objektive Analyse</span>
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_2">Kein Trainer-Ersatz</span>
+        </span>
+        <span class="hero-trust-item">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          <span data-i18n="trust_badge_3">Sofort umsetzbare Lösungen</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROBLEM
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="problem">
+    <div class="container">
+      <div class="section-label" data-i18n="problem_label">Das Problem</div>
+      <h2 class="section-headline" data-i18n-html="problem_headline">Das Gefühl trügt oft.<br>Das Video nicht.</h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <span class="problem-num">01</span>
+          <h3 data-i18n="problem_1_title">Kein klarer Fortschritt</h3>
+          <p data-i18n="problem_1_text">Du trainierst hart, aber die Fehler im Parcours bleiben die gleichen.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <span class="problem-num">02</span>
+          <h3 data-i18n="problem_2_title">Unklare Ursachen</h3>
+          <p data-i18n="problem_2_text">Fällt die Stange wegen der Distanz, dem Rhythmus oder der Handeinwirkung?</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="problem-num">03</span>
+          <h3 data-i18n="problem_3_title">Widersprüchliches Feedback</h3>
+          <p data-i18n="problem_3_text">Jeder Trainer sieht etwas anderes. Was fehlt, ist eine neutrale Perspektive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SYSTEM / SOLUTION
+  ═══════════════════════════════════════════ -->
+  <!-- ═══════════════════════════════════════════
+       ANDY CANDIN – WARUM DIESE ANALYSE ANDERS IST
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="about-andy">
+    <div class="container">
+      <div class="section-label" data-i18n="andy_section_label">Hinter der Analyse</div>
+      <h2 class="section-headline" data-i18n-html="andy_section_headline">Warum diese Analyse<br>anders ist.</h2>
+      <div class="andy-layout">
+        <div class="andy-avatar-wrap">
+          <div class="andy-avatar-overlay" id="andyOverlay" onclick="closeZoom()"></div>
+          <div class="andy-avatar-circle" id="andyAvatar" onclick="toggleZoom()" title="Klicken zum Vergrößern">
+            <img src="andy_avatar.jpg" alt="Andy Candin – Internationaler Springreiter &amp; Trainer" class="andy-avatar-img" />
+          </div>
+        </div>
+        <div class="andy-content">
+          <p class="andy-intro" data-i18n-html="andy_intro">Diese Videoanalyse verbindet KI-Technologie mit der Erfahrung von <strong>Andy Candin</strong> — Springreiter und Trainer mit über 35 Jahren Erfahrung im Springsport. Andy hat Pferde selbst bis in den internationalen Sport entwickelt und Reiter über viele Jahre auf Turnieren begleitet. Genau diese Erfahrung fließt in jede Analyse ein.</p>
+          <div class="andy-meta">
+            <p class="andy-name">Andy Candin</p>
+            <p class="andy-title-role" data-i18n="andy_title_role">Internationaler Springreiter &amp; Trainer</p>
+          </div>
+          <ul class="andy-credentials">
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="2,8 6,12 14,4"/></svg>
+              <span data-i18n="andy_cred_1">FEI European Championships Aachen 2015</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="2,8 6,12 14,4"/></svg>
+              <span data-i18n-html="andy_cred_2">CSI 5&#9733; Internationaler Turniersport</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="2,8 6,12 14,4"/></svg>
+              <span data-i18n="andy_cred_3">20+ Jahre Ausbildung von Reiter-Pferd-Paaren</span>
+            </li>
+          </ul>
+          <a class="andy-link" data-i18n="andy_link_text" data-i18n-href="andy_link_url" href="https://andycandin.com/de" target="_blank" rel="noopener">Mehr über meinen Weg vom Sport zur KI →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="system">
+    <div class="container">
+      <div class="section-label" data-i18n="system_label">Wie es funktioniert</div>
+      <h2 class="section-headline" data-i18n-html="system_headline">Von der Vermutung<br>zur Gewissheit.</h2>
+      <div class="system-grid">
+        <div class="system-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3 data-i18n="step_1_title">Videoanalyse</h3>
+            <p data-i18n="step_1_text">Lade dein Video hoch. Wir analysieren 9 Leistungsdimensionen – von Rhythmus bis zur mentalen Stabilität.</p>
+          </div>
+        </div>
+        <div class="system-connector" aria-hidden="true"></div>
+        <div class="system-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3 data-i18n="step_2_title">Fortschritt messen</h3>
+            <p data-i18n="step_2_text">Wir vergleichen deinen aktuellen Ritt mit früheren Aufnahmen. Entwicklung wird messbar.</p>
+          </div>
+        </div>
+        <div class="system-connector" aria-hidden="true"></div>
+        <div class="system-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3 data-i18n="step_3_title">Nächster Schritt</h3>
+            <p data-i18n="step_3_text">Du erhältst 3 konkrete Übungen für die nächste Woche – gezielt auf deine Ursache zugeschnitten.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BEFORE / AFTER
+  ═══════════════════════════════════════════ -->
+  <section class="section section-off" id="progress">
+    <div class="container">
+      <div class="section-label" data-i18n="ba_label">Entwicklung</div>
+      <h2 class="section-headline" data-i18n-html="ba_headline">Echter Fortschritt.<br>Nicht nur ein Gefühl.</h2>
+      <div class="ba-text-grid">
+        <div class="ba-text-card ba-text-before">
+          <div class="ba-label-tag ba-tag-before" data-i18n-html="ba_before_label">Vorher</div>
+          <div class="ba-text-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+              <circle cx="24" cy="24" r="22" stroke="#b43232" stroke-width="2" opacity="0.3"/>
+              <path d="M16 32 Q24 16 32 32" stroke="#b43232" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="24" cy="20" r="3" fill="#b43232" opacity="0.5"/>
+            </svg>
+          </div>
+          <p class="ba-caption-title" data-i18n-html="ba_before_title">Unsicherheit vor dem Hindernis</p>
+          <p class="ba-caption-text" data-i18n-html="ba_before_text">Unregelmäßiger Rhythmus, Pferd läuft in die Anlehnung. Ursache unklar.</p>
+        </div>
+        <div class="ba-text-arrow" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" width="40" height="40"><path d="M8 20h24M24 12l8 8-8 8" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ba-text-card ba-text-after">
+          <div class="ba-label-tag ba-tag-after" data-i18n-html="ba_after_label">Nachher</div>
+          <div class="ba-text-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+              <circle cx="24" cy="24" r="22" stroke="#2d6a4f" stroke-width="2" opacity="0.3"/>
+              <path d="M14 30 Q19 18 24 22 Q29 26 34 14" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="34" cy="14" r="3" fill="#2d6a4f" opacity="0.7"/>
+            </svg>
+          </div>
+          <p class="ba-caption-title" data-i18n-html="ba_after_title">Kontrolle und Klarheit</p>
+          <p class="ba-caption-text" data-i18n-html="ba_after_text">Rhythmusstabilität +2,4 Punkte. Distanzerkennung verbessert. Neuer Fokus: Zügelkontakt.</p>
+        </div>
+      </div>
+      <p class="ba-disclaimer" data-i18n="ba_disclaimer">Illustrativer Fortschritt auf Basis realer Analysedaten.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="testimonials">
+    <div class="container">
+      <div class="section-label" data-i18n="testi_label">Was Reiter sagen</div>
+      <h2 class="section-headline" data-i18n-html="testi_headline">Echte Stimmen.<br>Echter Fortschritt.</h2>
+            <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-avatar">T</div>
+          <blockquote>&#8222;Die Analyse hat genau die Themen aufgegriffen, die wirklich wichtig sind. Ich habe mitgenommen, dass ich meinem Pferd mehr die Kontrolle &uuml;berlassen muss.&#8220;</blockquote>
+          <div class="testi-author">
+            <strong>Tokessa M.</strong>
+            <span>Springreiterin</span>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-avatar">S</div>
+          <blockquote>&#8222;Ich habe den Lehrgang als sehr hilfreich und innovativ empfunden. Mir hat besonders gefallen, dass wir am Mindset gearbeitet haben, was im Reitsport zu kurz kommt.&#8220;</blockquote>
+          <div class="testi-author">
+            <strong>Silja B.</strong>
+            <span>Springreiterin</span>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-avatar">S</div>
+          <blockquote>&#8222;Die KI-Analyse hat mir nochmal viel Klarheit und Mut verschafft. Einige meiner Fehler sind mir nie aufgefallen, machen aber total Sinn jetzt wo ich sie wei&szlig;.&#8220;</blockquote>
+          <div class="testi-author">
+            <strong>Stella M.</strong>
+            <span>Springreiterin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       OFFER / PRICING
+  ═══════════════════════════════════════════ -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="section-label" data-i18n="offer_label">Angebote</div>
+      <h2 class="section-headline" data-i18n-html="offer_headline">Wähle dein Level<br>der Analyse.</h2>
+      <div class="offer-trust-row">
+        <span data-i18n="offer_trust_1">Objektive Analyse</span>
+        <span data-i18n="offer_trust_2">Kein Abo</span>
+        <span data-i18n="offer_trust_3">Trainer bleibt zentral</span>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier" data-i18n="offer_1_tier">Entry</div>
+          <h3 data-i18n="offer_1_title">Einzelanalyse</h3>
+          <div class="pricing-price">49<span>€</span></div>
+          <p data-i18n="offer_1_desc">Tiefenanalyse eines einzelnen Rittes. Ursachenerkennung. Gezielter 1-Wochen-Aktionsplan.</p>
+          <a href="https://buy.stripe.com/9B69ATaOa3i5cf49W38og01?locale=de" class="btn btn-outline btn-full" data-i18n="offer_1_cta" data-stripe-base="https://buy.stripe.com/9B69ATaOa3i5cf49W38og01" target="_blank" rel="noopener">Analyse starten</a>
+        </div>
+        <div class="pricing-card pricing-featured">
+          <div class="pricing-badge" data-i18n="offer_featured_badge">Empfohlen</div>
+          <div class="pricing-tier" data-i18n="offer_2_tier">Core</div>
+          <h3 data-i18n="offer_2_title">Progress Analyse</h3>
+          <div class="pricing-price">149<span>€</span></div>
+          <p data-i18n="offer_2_desc">Direktvergleich zweier Ritte. Was hat sich verbessert? Ursachenverschiebung. Angepasstes Trainingsprotokoll.</p>
+          <a href="https://buy.stripe.com/7sYbJ12hE2e16UK1px8og02?locale=de" class="btn btn-primary btn-full" data-i18n="offer_2_cta" data-stripe-base="https://buy.stripe.com/7sYbJ12hE2e16UK1px8og02" target="_blank" rel="noopener">Analyse starten</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier" data-i18n="offer_3_tier">Premium</div>
+          <h3 data-i18n="offer_3_title">4 Wochen Entwicklung</h3>
+          <div class="pricing-price">399<span>€</span></div>
+          <p data-i18n="offer_3_desc">Wöchentliche Videoanalyse über einen Monat. Kontinuierliches Progress Tracking. Individueller 4-Wochen-Trainingsplan.</p>
+          <a href="https://buy.stripe.com/6oUaEXbSe4m992S9W38og03?locale=de" class="btn btn-outline btn-full" data-i18n="offer_3_cta" data-stripe-base="https://buy.stripe.com/6oUaEXbSe4m992S9W38og03" target="_blank" rel="noopener">Analyse starten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRUST
+  ═══════════════════════════════════════════ -->
+  <section class="section section-off" id="trust">
+    <div class="container trust-layout">
+      <div class="trust-intro">
+        <div class="section-label" data-i18n="trust_label">Unsere Grundlage</div>
+        <h2 class="section-headline" data-i18n-html="trust_headline">Ein Werkzeug.<br>Kein Ersatz.</h2>
+      </div>
+      <div class="trust-items">
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_1_title">Kein Trainer-Ersatz</strong>
+            <p data-i18n="trust_1_text">Wir ersetzen deinen Trainer nicht. Wir geben euch beiden eine objektive, datenbasierte Grundlage.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_2_title">Systemische Perspektive</strong>
+            <p data-i18n="trust_2_text">Wir betrachten nie nur Reiter oder Pferd isoliert. Jede Ursache basiert auf der Dynamik zwischen beiden.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-check">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <strong data-i18n="trust_3_title">Ehrliches Feedback</strong>
+            <p data-i18n="trust_3_text">Wenn die Videoqualität keine sichere Aussage erlaubt, steht das im Report. Keine falschen Gewissheiten.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FINAL CTA – CINEMATIC
+  ═══════════════════════════════════════════ -->
+  <section class="cta-final" id="cta-final">
+    <div class="cta-final-bg" style="background-image: url('images/hero2.webp');"></div>
+    <div class="cta-final-overlay"></div>
+    <div class="container cta-final-content">
+      <h2 data-i18n="cta_headline">Bereit zu verstehen, was wirklich passiert?</h2>
+      <a href="#offer" class="btn btn-white btn-lg" data-i18n="cta_btn">Pakete ansehen</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FINAL STRIPE CTA (replaces old form)
+  ═══════════════════════════════════════════ -->
+  <section class="section section-light" id="form">
+    <div class="container">
+      <div class="stripe-cta-block">
+        <div class="section-label" data-i18n="form_label">Analyse starten</div>
+        <h2 class="section-headline" data-i18n="form_headline">Dein Video. Deine Analyse.</h2>
+        <p class="stripe-cta-lead" data-i18n="form_lead">Füll das Formular aus. Wir melden uns innerhalb von 24 Stunden mit deinem Report.</p>
+        <a href="#offer"
+           class="btn btn-primary btn-lg stripe-cta-btn"
+           data-i18n="form_submit"
+           target="_blank" rel="noopener">Paket wählen</a>
+        <p class="stripe-cta-note" data-i18n="form_privacy">Deine Daten werden ausschließlich für die Analyse verwendet. Kein Newsletter, kein Spam.</p>
+        <div class="stripe-trust-row">
+          <span>
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+            <span data-i18n="trust_badge_1">Objektive Analyse</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+            <span data-i18n="trust_badge_2">Kein Abo</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/></svg>
+            <span data-i18n="trust_badge_3">Ergebnis in 24h</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">EJE Analysis</span>
+      <span class="footer-tagline" data-i18n="footer_tagline">Empathische KI für den Reitsport</span>
+      <a href="https://aivisoul.com" class="footer-link" target="_blank" rel="noopener">Aivisoul</a>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    /* ── i18n render engine ── */
+    function render(lang) {
+      const L = T[lang] || T.de;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (L[key] !== undefined) el.textContent = L[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (L[key] !== undefined) el.innerHTML = L[key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (L[key] !== undefined) el.placeholder = L[key];
+      });
+      document.querySelectorAll('[data-i18n-href]').forEach(el => {
+        const key = el.getAttribute('data-i18n-href');
+        if (L[key] !== undefined) el.href = L[key];
+      });
+      document.title = L.page_title || document.title;
+
+      /* lang buttons */
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      localStorage.setItem('eje_lang', lang);
+
+      /* ── Stripe locale update ── */
+      document.querySelectorAll('[data-stripe-base]').forEach(el => {
+        el.href = el.getAttribute('data-stripe-base') + '?locale=' + lang;
+      });
+    }
+
+    function setLang(lang) { render(lang); }
+
+    /* ── sticky nav shadow ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('nav-scrolled', window.scrollY > 40);
+    });
+
+    /* ── init ── */
+    render(localStorage.getItem('eje_lang') || 'de');
+
+    /* ── Andy Avatar Zoom ── */
+    function toggleZoom() {
+      const avatar = document.getElementById('andyAvatar');
+      const overlay = document.getElementById('andyOverlay');
+      const isZoomed = avatar.classList.contains('zoomed');
+      if (isZoomed) {
+        avatar.classList.remove('zoomed');
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+      } else {
+        avatar.classList.add('zoomed');
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeZoom() {
+      const avatar = document.getElementById('andyAvatar');
+      const overlay = document.getElementById('andyOverlay');
+      avatar.classList.remove('zoomed');
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+  </script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fbcf8ca93a484eb39bb8282020b84234"}'></script><!-- Cloudflare Pages Analytics --><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a27c96a43bdd3f11',t:'MTc4NjE3MTg0Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
