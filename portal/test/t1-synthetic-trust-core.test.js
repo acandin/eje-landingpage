@@ -197,3 +197,16 @@ test('T1-S15 — adapter and storage are local-only; the implementation declares
   assert.equal(PILOT_1_POLICY.version, 'pilot-1-2026-08-15');
   assert.equal(core.snapshot().orders.length, 0);
 });
+
+
+test('T1 quota — 149 EUR permits exactly three videos and rejects a fourth', () => {
+  const { core } = createCore();
+  const { entitlement, correlationId } = activateOrder(core, { packageCode: PACKAGE_CODES.PROGRESS_149 });
+  assert.equal(entitlement.quota.maxPermitted, 3);
+  for (let index = 1; index <= 3; index += 1) {
+    const upload = uploadAndReady(core, entitlement.id, correlationId, `asset_149_${index}`);
+    assert.equal(upload.status, UPLOAD_STATUS.ANALYSIS_READY);
+  }
+  assert.equal(core.snapshot().entitlements[0].quota.consumed, 3);
+  assert.throws(() => core.issueUploadAuthorization({ entitlementId: entitlement.id, slotPurpose: 'fourth_video', correlationId }), /quota is exhausted/);
+});

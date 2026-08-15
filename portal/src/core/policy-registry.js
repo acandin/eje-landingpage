@@ -18,7 +18,7 @@ export const PILOT_1_POLICY = Object.freeze({
       code: PACKAGE_CODES.PROGRESS_149,
       priceEur: 149,
       minExpectedVideos: 2,
-      maxPermittedVideos: 2,
+      maxPermittedVideos: 3,
       adultReportLinkTtlDays: 14,
       minorReportLinkTtlDays: 7,
       postDeliveryWindow: Object.freeze({ kind: 'feedback_exercise', days: 10 }),
