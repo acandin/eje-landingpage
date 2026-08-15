@@ -22,6 +22,14 @@ export class AndyReviewWorkspace {
       })));
   }
 
+  recordManualFallback({ uploadId, rationale, correlationId }) {
+    return this.core.recordManualFallbackReview({ uploadId, reviewerId: this.reviewerId, rationale, correlationId });
+  }
+
+  resolveManualFallbackAiComponent({ jobId, resultVersion, remediationReference, correlationId }) {
+    return this.core.resolveManualFallbackAiComponent({ jobId, reviewerId: this.reviewerId, resultVersion, remediationReference, correlationId });
+  }
+
   approve({ jobId, resultVersion, rationale, correlationId }) {
     return this.core.humanApprove({ jobId, reviewerId: this.reviewerId, resultVersion, rationale, correlationId });
   }

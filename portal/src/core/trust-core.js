@@ -7,6 +7,7 @@ import {
   ORDER_STATUS,
   RETENTION_STATUS,
   REVIEW_STATUS,
+  REVIEW_SOURCE_MODE,
   UPLOAD_STATUS,
   assert,
   clone,
@@ -281,7 +282,7 @@ export class T1SyntheticTrustCore {
       runId: submission.runId,
       status: ANALYSIS_STATUS.QUEUED,
       resultVersions: [],
-      review: { status: REVIEW_STATUS.REVIEW_PENDING, decision: null },
+      review: { status: REVIEW_STATUS.REVIEW_PENDING, decision: null, sourceMode: REVIEW_SOURCE_MODE.AI_ASSISTED },
       delivery: { status: DELIVERY_STATUS.NOT_ELIGIBLE, grants: [] },
       createdAt: this.#now().toISOString(),
     };
@@ -301,10 +302,66 @@ export class T1SyntheticTrustCore {
       source: result.source,
       schemaVersion: result.schemaVersion,
       aiComponentSatisfied: true,
+      reviewSourceMode: REVIEW_SOURCE_MODE.AI_ASSISTED,
       humanApproved: false,
       createdAt: this.#now().toISOString(),
     });
     this.#event({ actorType: 'synthetic_adapter', objectType: 'analysis_job', objectId: job.id, action: 'ai_component_satisfied', before: { status: ANALYSIS_STATUS.QUEUED }, after: { status: job.status, resultVersion: result.resultVersion }, correlationId });
+    return clone(job);
+  }
+
+  recordManualFallbackReview({ uploadId, reviewerId, rationale, correlationId }) {
+    assert(reviewerId === 'andy_candin', 'Only Andy Candin may record a manual fallback review in Pilot 1');
+    const upload = this.uploads.get(uploadId);
+    assert(upload, `Unknown upload: ${uploadId}`);
+    assert(upload.status === UPLOAD_STATUS.ANALYSIS_READY, 'A package-validated analysis_ready upload is required for manual fallback review');
+    const entitlement = this.#entitlement(upload.entitlementId);
+    assert(this.#analysisAuthorizationSatisfied(entitlement), 'Required rider/minor authorization is missing');
+    const existing = [...this.jobs.values()].find((job) => job.uploadId === uploadId && job.status !== ANALYSIS_STATUS.FAILED);
+    assert(!existing, 'An active non-failed analysis job already exists for this upload');
+    const now = this.#now().toISOString();
+    const job = {
+      id: this.#id('analysis_job'),
+      uploadId,
+      entitlementId: entitlement.id,
+      adapter: null,
+      runId: null,
+      status: ANALYSIS_STATUS.MANUAL_FALLBACK_REVIEW,
+      resultVersions: [{
+        version: 1,
+        resultVersion: `manual_fallback_${uploadId}_v1`,
+        source: 'MANUAL_FALLBACK_LOCAL_TEST_ONLY',
+        schemaVersion: 'eje.manual-fallback-review.v1',
+        reviewSourceMode: REVIEW_SOURCE_MODE.MANUAL_FALLBACK,
+        aiComponentSatisfied: false,
+        humanApproved: true,
+        humanApprovedBy: reviewerId,
+        humanApprovedAt: now,
+        createdAt: now,
+      }],
+      review: { status: REVIEW_STATUS.HUMAN_APPROVED, sourceMode: REVIEW_SOURCE_MODE.MANUAL_FALLBACK, decision: { reviewerId, resultVersion: 1, rationale, sourceMode: REVIEW_SOURCE_MODE.MANUAL_FALLBACK, at: now } },
+      delivery: { status: DELIVERY_STATUS.NOT_ELIGIBLE, grants: [] },
+      createdAt: now,
+    };
+    this.jobs.set(job.id, job);
+    this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'manual_fallback_review_recorded', after: { status: job.status, sourceMode: REVIEW_SOURCE_MODE.MANUAL_FALLBACK, aiComponentSatisfied: false, humanApproved: true }, reason: rationale, correlationId });
+    return clone(job);
+  }
+
+  resolveManualFallbackAiComponent({ jobId, reviewerId, resultVersion, remediationReference, correlationId }) {
+    const job = this.#job(jobId);
+    assert(reviewerId === 'andy_candin', 'Only Andy Candin may resolve a manual fallback AI component in Pilot 1');
+    assert(job.status === ANALYSIS_STATUS.MANUAL_FALLBACK_REVIEW, 'Controlled remediation applies only to a manual fallback review');
+    const result = this.#result(job, resultVersion);
+    assert(result.reviewSourceMode === REVIEW_SOURCE_MODE.MANUAL_FALLBACK, 'Controlled remediation requires a manual fallback result');
+    assert(result.humanApproved === true, 'Controlled remediation requires an existing human approval');
+    assert(result.aiComponentSatisfied === false, 'AI component is already satisfied');
+    assert(remediationReference, 'A controlled remediation reference is required');
+    result.aiComponentSatisfied = true;
+    result.aiComponentSatisfiedAt = this.#now().toISOString();
+    result.aiComponentResolution = { kind: 'controlled_synthetic_remediation', remediationReference, resolvedBy: reviewerId, resolvedAt: this.#now().toISOString() };
+    job.status = ANALYSIS_STATUS.AI_COMPONENT_SATISFIED;
+    this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'manual_fallback_ai_component_resolved', after: { status: job.status, resultVersion, aiComponentSatisfied: true }, reason: remediationReference, correlationId });
     return clone(job);
   }
 
@@ -328,7 +385,7 @@ export class T1SyntheticTrustCore {
     result.humanApproved = true;
     result.humanApprovedBy = reviewerId;
     result.humanApprovedAt = this.#now().toISOString();
-    job.review = { status: REVIEW_STATUS.HUMAN_APPROVED, decision: { reviewerId, resultVersion, rationale, at: this.#now().toISOString() } };
+    job.review = { status: REVIEW_STATUS.HUMAN_APPROVED, sourceMode: result.reviewSourceMode || REVIEW_SOURCE_MODE.AI_ASSISTED, decision: { reviewerId, resultVersion, rationale, sourceMode: result.reviewSourceMode || REVIEW_SOURCE_MODE.AI_ASSISTED, at: this.#now().toISOString() } };
     this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'human_approved', before, after: { review: job.review.status, resultVersion }, correlationId });
     return clone(job);
   }
@@ -480,7 +537,7 @@ export class T1SyntheticTrustCore {
     assert(job.review.status === REVIEW_STATUS.CORRECTION_REQUESTED, 'A correction request is required');
     const prior = job.resultVersions.at(-1);
     const version = prior.version + 1;
-    const result = { version, resultVersion: `${prior.resultVersion}_correction_v${version}`, source: 'SYNTHETIC_LOCAL_TEST_ONLY', schemaVersion: prior.schemaVersion, aiComponentSatisfied: true, humanApproved: false, createdAt: this.#now().toISOString() };
+    const result = { version, resultVersion: `${prior.resultVersion}_correction_v${version}`, source: 'SYNTHETIC_LOCAL_TEST_ONLY', schemaVersion: prior.schemaVersion, reviewSourceMode: REVIEW_SOURCE_MODE.AI_ASSISTED, aiComponentSatisfied: true, humanApproved: false, createdAt: this.#now().toISOString() };
     job.resultVersions.push(result);
     job.review = { status: REVIEW_STATUS.REVIEW_PENDING, decision: null };
     job.delivery.status = DELIVERY_STATUS.NOT_ELIGIBLE;

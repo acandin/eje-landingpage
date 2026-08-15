@@ -98,10 +98,23 @@ test('T2-08 — AI gate without human review cannot create a delivery grant', ()
   assert.throws(() => session.deliverLatestApprovedReport(), /Delivery guard denied/);
 });
 
-test('T2-09 — human review without an AI result cannot occur', () => {
+test('T2-09 — manual fallback human review is recorded without an AI result, does not satisfy the AI gate, and requires controlled remediation before delivery', () => {
   const session = new LocalPortalSession();
+  session.uploadSyntheticVideo();
   session.setRole(SYNTHETIC_ROLES.ANDY_REVIEWER);
-  assert.throws(() => session.andyAction('approve'), /analysis result is not yet available/);
+  let view = session.andyAction('manual_fallback', 'Synthetic operational fallback observation.');
+  const fallbackResult = view.job.resultVersions[0];
+  assert.equal(fallbackResult.reviewSourceMode, 'manual_fallback');
+  assert.equal(fallbackResult.humanApproved, true);
+  assert.equal(fallbackResult.aiComponentSatisfied, false);
+  session.setRole(SYNTHETIC_ROLES.CUSTOMER);
+  assert.throws(() => session.deliverLatestApprovedReport(), /Delivery guard denied/);
+  session.setRole(SYNTHETIC_ROLES.ANDY_REVIEWER);
+  view = session.andyAction('resolve_ai');
+  assert.equal(view.job.resultVersions[0].aiComponentSatisfied, true);
+  session.setRole(SYNTHETIC_ROLES.CUSTOMER);
+  view = session.deliverLatestApprovedReport();
+  assert.equal(view.activeGrant.resultVersion, 1);
 });
 
 test('T2-10 — corrected report version is created, re-reviewed and delivered as the latest approved version', () => {

@@ -1,4 +1,5 @@
 import { LocalPortalSession, SYNTHETIC_ROLES, SYNTHETIC_SCENARIOS } from '../src/ui/portal-session.js';
+import { reportFooterForPackage } from '../src/ui/report-footer.js';
 
 const session = new LocalPortalSession();
 const dashboard = document.querySelector('#dashboard');
@@ -117,14 +118,17 @@ function renderAnalysis(view) {
 function renderReview(view) {
   if (view.role !== SYNTHETIC_ROLES.ANDY_REVIEWER) return `<article class="card"><div class="card-header"><div><h2>Andy review workspace</h2><p class="card-sub">Separated from the customer view.</p></div>${badge('role_restricted')}</div><div class="role-wall">Switch the clearly labelled <strong>Synthetic Local Role Session</strong> to <strong>Andy Reviewer</strong> to review a local fixture. No deputy review role exists.</div></article>`;
   const job = view.job;
-  if (!job) return `<article class="card"><div class="card-header"><div><h2>Andy review workspace</h2><p class="card-sub">Only the local Andy role may approve.</p></div>${badge('waiting_for_analysis')}</div><div class="role-wall">A local synthetic analysis result is required before review actions appear.</div></article>`;
+  if (!job) {
+    const readyUpload = view.uploads.some((upload) => upload.status === 'analysis_ready');
+    return `<article class="card"><div class="card-header"><div><h2>Andy review workspace</h2><p class="card-sub">Only the local Andy role may approve.</p></div>${badge(readyUpload ? 'manual_fallback_available' : 'waiting_for_analysis')}</div><div class="role-wall">${readyUpload ? 'A package-validated local upload is available. Andy may record a professional manual fallback review; this does not satisfy the promised AI component.' : 'An analysis_ready local upload is required before review actions appear.'}</div>${readyUpload ? '<div class="action-row"><button class="button button-outline" data-action="manual-fallback">Record manual fallback review</button></div>' : ''}</article>`;
+  }
   const result = currentResult(view);
   return `<article class="card">
     <div class="card-header"><div><h2>Andy review workspace</h2><p class="card-sub">Local review of ${esc(packageName(view.order.packageCode))} · result v${result.version}</p></div>${badge(job.review.status)}</div>
-    <div class="metric-grid"><div class="metric"><strong>v${result.version}</strong><span>Result version</span></div><div class="metric"><strong>${result.aiComponentSatisfied ? 'Yes' : 'No'}</strong><span>AI component</span></div></div>
-    <div class="report-shell"><div class="report-section"><h4>Synthetic AI result</h4><p>Rhythm 7 · Line consistency 6 · Rider balance 7. Fixture content only — no real assessment.</p></div><div class="report-section"><h4>Professional observations</h4><textarea id="observation" class="observation" placeholder="Enter a synthetic professional observation for this local test."></textarea></div></div>
+    <div class="metric-grid"><div class="metric"><strong>v${result.version}</strong><span>Result version</span></div><div class="metric"><strong>${result.aiComponentSatisfied ? 'Yes' : 'No'}</strong><span>AI component</span></div><div class="metric"><strong>${title(result.reviewSourceMode || 'ai_assisted')}</strong><span>Review source</span></div></div>
+    <div class="report-shell"><div class="report-section"><h4>${result.reviewSourceMode === 'manual_fallback' ? 'Professional manual fallback' : 'Synthetic AI result'}</h4><p>${result.reviewSourceMode === 'manual_fallback' ? 'Andy may record professional local observations where operationally required. This does not create or imply an AI component result.' : 'Rhythm 7 · Line consistency 6 · Rider balance 7. Fixture content only — no real assessment.'}</p></div><div class="report-section"><h4>Professional observations</h4><textarea id="observation" class="observation" placeholder="Enter a synthetic professional observation for this local test."></textarea></div></div>
     <div class="action-row">
-      <button class="button button-primary" data-action="approve">Approve</button>
+      ${result.reviewSourceMode === 'manual_fallback' && !result.aiComponentSatisfied ? '<button class="button button-gold" data-action="resolve-ai">Resolve AI component (controlled local remediation)</button>' : '<button class="button button-primary" data-action="approve">Approve</button>'}
       <button class="button button-danger" data-action="reject">Reject</button>
       <button class="button button-outline" data-action="reanalyse">Request re-analysis</button>
       <button class="button button-outline" data-action="correction">Create correction version</button>
@@ -142,12 +146,13 @@ function renderReport(view) {
     <div class="card-header"><div><h2>Approved report</h2><p class="card-sub">Synthetic local delivery only.</p></div>${badge(job.delivery.status)}</div>
     <div class="report-shell">
       <div class="report-title"><div><h3>EJE Performance Reflection</h3><p class="report-meta">${esc(packageName(view.order.packageCode))} · version ${result.version} · ${new Date(view.now).toLocaleDateString('en-GB')}</p></div>${badge(result.humanApproved ? 'human_approved' : 'review_pending')}</div>
-      <div class="report-section"><h4>Human review</h4><p>${result.humanApproved ? 'Andy review has approved this synthetic result version.' : 'This synthetic result is not human-approved and cannot be delivered.'}</p></div>
-      <div class="report-section"><h4>AI component</h4><p>${result.aiComponentSatisfied ? 'Synthetic local technical component satisfied.' : 'Technical component has not been satisfied.'}</p></div>
+      <div class="report-section"><h4>Human review</h4><p>${result.humanApproved ? `${result.reviewSourceMode === 'manual_fallback' ? 'Andy has recorded a professional manual fallback review for this synthetic result version.' : 'Andy review has approved this synthetic result version.'}` : 'This synthetic result is not human-approved and cannot be delivered.'}</p></div>
+      <div class="report-section"><h4>Review source</h4><p>${result.reviewSourceMode === 'manual_fallback' ? 'Manual fallback review: professional observations are recorded, but this mode does not substitute for the promised AI component.' : 'AI-assisted review: the technical component and human review remain separate controls.'}</p></div>
+      <div class="report-section"><h4>AI component</h4><p>${result.aiComponentSatisfied ? 'Synthetic local technical component satisfied.' : 'Technical component has not been satisfied. Normal AI-supported delivery remains blocked until controlled remediation resolves this condition.'}</p></div>
       <div class="report-section"><h4>Structured analysis</h4><p>Rhythm, line consistency and rider balance are fixture values for interface testing only.</p></div>
       <div class="report-section"><h4>Version integrity</h4><p>${result.version > 1 ? `Correction notice: version ${result.version} is the latest reviewed local version.` : 'This is the first local result version.'}</p></div>
       ${result.safetyClarification?.flagged ? `<div class="report-section"><h4>Safety clarification</h4><p>${esc(result.safetyClarification.note || 'Synthetic clarification flagged by Andy.')}</p></div>` : ''}
-      ${view.order.packageCode === 'EJE_399' ? '<div class="report-footer">Package-3 report wording/footer placeholder: approved candidate wording has not been supplied in this local T2 fixture. No provider claim is displayed.</div>' : ''}
+      <div class="report-footer">${esc(reportFooterForPackage(view.order.packageCode))}</div>
     </div>
     <div class="action-row"><button class="button button-primary" data-action="deliver" ${result.humanApproved && result.aiComponentSatisfied ? '' : 'disabled'}>Create synthetic delivery grant</button></div>
   </article>`;
@@ -194,7 +199,7 @@ function execute(action) {
     else if (action === 'authorize') outcome = session.authorizeRider();
     else if (action === 'process-pending') outcome = session.preparePendingUpload();
     else if (action === 'analyse') outcome = session.runSyntheticAnalysis();
-    else if (['approve', 'reject', 'reanalyse', 'correction', 'safety'].includes(action)) outcome = session.andyAction(action, actionNote());
+    else if (['approve', 'reject', 'reanalyse', 'correction', 'safety', 'manual_fallback', 'resolve_ai'].includes(action)) outcome = session.andyAction(action, actionNote());
     else if (action === 'deliver') outcome = session.deliverLatestApprovedReport();
     else if (action === 'access') outcome = session.accessReport();
     else if (action === 'reissue') outcome = session.reissueLatestReport();

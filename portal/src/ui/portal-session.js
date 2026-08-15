@@ -126,9 +126,17 @@ export class LocalPortalSession {
 
   andyAction(action, note = 'Synthetic professional observation') {
     assert(this.role === SYNTHETIC_ROLES.ANDY_REVIEWER, 'Only the synthetic Andy reviewer role may execute review actions.');
+    if (action === 'manual_fallback') {
+      const upload = this.core.snapshot().uploads.find((entry) => entry.status === UPLOAD_STATUS.ANALYSIS_READY);
+      assert(upload, 'An analysis_ready local upload is required before a manual fallback review can be recorded.');
+      this.core.recordManualFallbackReview({ uploadId: upload.id, reviewerId: 'andy_candin', rationale: note, correlationId: this.correlationId });
+      this.activity.unshift('Andy manual fallback review recorded; AI component remains unsatisfied.');
+      return this.view();
+    }
     const job = this.#job();
     const resultVersion = job.resultVersions.at(-1).version;
-    if (action === 'approve') this.core.humanApprove({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, rationale: note, correlationId: this.correlationId });
+    if (action === 'resolve_ai') this.core.resolveManualFallbackAiComponent({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, remediationReference: 'synthetic_controlled_remediation', correlationId: this.correlationId });
+    else if (action === 'approve') this.core.humanApprove({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, rationale: note, correlationId: this.correlationId });
     else if (action === 'reject') this.core.rejectReview({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, rationale: note, correlationId: this.correlationId });
     else if (action === 'reanalyse') this.core.requestReanalysis({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, rationale: note, correlationId: this.correlationId });
     else if (action === 'safety') this.core.setSafetyClarificationFlag({ jobId: job.id, reviewerId: 'andy_candin', resultVersion, flagged: true, note, correlationId: this.correlationId });

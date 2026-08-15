@@ -43,6 +43,12 @@ export const ANALYSIS_STATUS = Object.freeze({
   AI_COMPONENT_SATISFIED: 'ai_component_satisfied',
   FAILED: 'failed',
   NEEDS_REUPLOAD: 'needs_reupload',
+  MANUAL_FALLBACK_REVIEW: 'manual_fallback_review',
+});
+
+export const REVIEW_SOURCE_MODE = Object.freeze({
+  AI_ASSISTED: 'ai_assisted',
+  MANUAL_FALLBACK: 'manual_fallback',
 });
 
 export const REVIEW_STATUS = Object.freeze({
