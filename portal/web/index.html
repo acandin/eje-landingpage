@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>EJE Portal — Synthetic Local Experience</title>
+    <link rel="stylesheet" href="./web/styles.css" />
+  </head>
+  <body>
+    <div class="local-ribbon">SYNTHETIC LOCAL EXPERIENCE · NO REAL ACCOUNT · NO REAL VIDEO · NO DELIVERY EMAIL</div>
+    <header class="shell-header">
+      <a class="brand" href="#top" aria-label="EJE Portal home"><span class="brand-mark">E</span><span>JE <em>Portal</em></span></a>
+      <div class="session-bar">
+        <span class="session-copy">Local role session</span>
+        <select id="role-select" aria-label="Synthetic local role">
+          <option value="customer">Customer</option>
+          <option value="adult_rider">Adult Rider</option>
+          <option value="parent_guardian">Parent / Guardian</option>
+          <option value="andy_reviewer">Andy Reviewer</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow">EJE · Empathic Jump Experience</p>
+          <h1>Your journey, <span>clearly held.</span></h1>
+          <p class="hero-copy">A controlled synthetic experience of the EJE customer journey — from entitlement to human-reviewed report delivery.</p>
+        </div>
+        <div class="scenario-control">
+          <label for="scenario-select">Synthetic journey</label>
+          <select id="scenario-select">
+            <option value="adult_49">49 € · Adult rider</option>
+            <option value="adult_separate_149">149 € · Purchaser ≠ adult rider</option>
+            <option value="development_399">399 € · Four Weeks Development</option>
+            <option value="minor_pending">49 € · Minor authority pending</option>
+            <option value="minor_stop">49 € · Minor rider objects — STOP</option>
+          </select>
+          <button id="reset-button" class="button button-secondary">Reset local journey</button>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite">Synthetic local session ready.</div>
+      <section id="dashboard" aria-label="EJE portal dashboard"></section>
+    </main>
+
+    <template id="empty-state-template">
+      <div class="empty-state"><p>No synthetic analysis result has been created yet.</p></div>
+    </template>
+    <script type="module" src="./web/app.js"></script>
+  </body>
+</html>

@@ -5,6 +5,7 @@
   "description": "Isolated, provider-independent, non-production EJE T1 Synthetic Trust Core.",
   "type": "module",
   "scripts": {
+    "start:local": "node dev-server.mjs",
     "test": "node --test test/**/*.test.js",
     "test:report": "node --test --test-reporter=spec test/**/*.test.js",
     "test:network-isolation": "node --test test/network-isolation.test.js"

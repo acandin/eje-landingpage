@@ -26,6 +26,18 @@ export class AndyReviewWorkspace {
     return this.core.humanApprove({ jobId, reviewerId: this.reviewerId, resultVersion, rationale, correlationId });
   }
 
+  reject({ jobId, resultVersion, rationale, correlationId }) {
+    return this.core.rejectReview({ jobId, reviewerId: this.reviewerId, resultVersion, rationale, correlationId });
+  }
+
+  requestReanalysis({ jobId, resultVersion, rationale, correlationId }) {
+    return this.core.requestReanalysis({ jobId, reviewerId: this.reviewerId, resultVersion, rationale, correlationId });
+  }
+
+  setSafetyClarification({ jobId, resultVersion, flagged, note, correlationId }) {
+    return this.core.setSafetyClarificationFlag({ jobId, reviewerId: this.reviewerId, resultVersion, flagged, note, correlationId });
+  }
+
   markUnavailable({ jobId, correlationId }) {
     return this.core.setReviewerUnavailable({ jobId, correlationId });
   }

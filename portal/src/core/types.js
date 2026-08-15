@@ -52,6 +52,8 @@ export const REVIEW_STATUS = Object.freeze({
   HUMAN_APPROVED: 'human_approved',
   CORRECTION_REQUESTED: 'correction_requested',
   REVISION_IN_PROGRESS: 'revision_in_progress',
+  REVIEW_REJECTED: 'review_rejected',
+  REANALYSIS_REQUESTED: 'reanalysis_requested',
 });
 
 export const DELIVERY_STATUS = Object.freeze({

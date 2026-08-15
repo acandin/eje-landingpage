@@ -333,6 +333,39 @@ export class T1SyntheticTrustCore {
     return clone(job);
   }
 
+  rejectReview({ jobId, reviewerId, resultVersion, rationale, correlationId }) {
+    const job = this.#job(jobId);
+    assert(reviewerId === 'andy_candin', 'Only Andy Candin may reject a review in Pilot 1');
+    const result = this.#result(job, resultVersion);
+    assert(result.aiComponentSatisfied === true, 'A review rejection requires an existing AI component result');
+    const before = { review: job.review.status };
+    job.review = { status: REVIEW_STATUS.REVIEW_REJECTED, decision: { reviewerId, resultVersion, rationale, at: this.#now().toISOString() } };
+    job.delivery.status = DELIVERY_STATUS.NOT_ELIGIBLE;
+    this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'review_rejected', before, after: { review: job.review.status, resultVersion }, correlationId });
+    return clone(job);
+  }
+
+  requestReanalysis({ jobId, reviewerId, resultVersion, rationale, correlationId }) {
+    const job = this.#job(jobId);
+    assert(reviewerId === 'andy_candin', 'Only Andy Candin may request re-analysis in Pilot 1');
+    const result = this.#result(job, resultVersion);
+    assert(result.aiComponentSatisfied === true, 'Re-analysis requires an existing AI component result');
+    const before = { review: job.review.status };
+    job.review = { status: REVIEW_STATUS.REANALYSIS_REQUESTED, decision: { reviewerId, resultVersion, rationale, at: this.#now().toISOString() } };
+    job.delivery.status = DELIVERY_STATUS.NOT_ELIGIBLE;
+    this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'reanalysis_requested', before, after: { review: job.review.status, resultVersion }, correlationId });
+    return clone(job);
+  }
+
+  setSafetyClarificationFlag({ jobId, reviewerId, resultVersion, flagged, note, correlationId }) {
+    const job = this.#job(jobId);
+    assert(reviewerId === 'andy_candin', 'Only Andy Candin may set a safety clarification flag in Pilot 1');
+    const result = this.#result(job, resultVersion);
+    result.safetyClarification = { flagged: Boolean(flagged), note: note || null, setBy: reviewerId, at: this.#now().toISOString() };
+    this.#event({ actorType: 'human_reviewer', actorId: reviewerId, objectType: 'analysis_job', objectId: job.id, action: 'safety_clarification_flag_set', after: { resultVersion, flagged: result.safetyClarification.flagged }, reason: result.safetyClarification.note, correlationId });
+    return clone(job);
+  }
+
   evaluateDeliveryGuard({ jobId, resultVersion, correlationId }) {
     const job = this.#job(jobId);
     const entitlement = this.#entitlement(job.entitlementId);
